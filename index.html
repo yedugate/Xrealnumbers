@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Numbers – Advanced Printable Maths Notes</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[','\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root{
+      --ink:#162033;
+      --muted:#5b667a;
+      --blue:#143d79;
+      --blue2:#eaf2ff;
+      --gold:#c98711;
+      --green:#166534;
+      --paper:#fffdf7;
+      --line:#d7dce5;
+      --soft:#f5f7fb;
+      --example:#fff7e6;
+      --note:#eefcf4;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      background:#e8ebf1;
+      color:var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height:1.62;
+      font-size:16px;
+    }
+    .toolbar{
+      position:sticky;top:0;z-index:50;
+      background:#102a4c;color:#fff;
+      padding:12px 18px;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      font-family:Arial, sans-serif;
+      box-shadow:0 2px 10px rgba(0,0,0,.16);
+    }
+    .toolbar button{
+      border:0;border-radius:10px;padding:10px 16px;
+      background:#fff;color:#102a4c;font-weight:700;cursor:pointer;
+    }
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:24px auto;
+      background:var(--paper);
+      padding:18mm 18mm 20mm;
+      box-shadow:0 12px 35px rgba(0,0,0,.18);
+      position:relative;
+    }
+    .page::before{
+      content:"";
+      position:absolute;inset:8mm;
+      border:1.5px solid #d6b267;
+      pointer-events:none;
+    }
+    .content{position:relative;z-index:2;}
+    .cover{
+      text-align:center;
+      border:2px solid var(--blue);
+      padding:22px 20px 20px;
+      margin-bottom:22px;
+      background:linear-gradient(180deg,#f8fbff,#fffdf7);
+    }
+    .chapter-label{
+      display:inline-block;
+      padding:6px 16px;
+      background:var(--blue);
+      color:#fff;
+      border-radius:999px;
+      font-family:Arial,sans-serif;
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    h1{
+      font-size:34px;
+      margin:8px 0 4px;
+      color:var(--blue);
+      line-height:1.15;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+    }
+    .subtitle{font-size:18px;color:var(--muted);margin-top:4px;}
+    .formula-band{
+      display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+      margin-top:16px;
+      font-family: 'Times New Roman', serif;
+    }
+    .chip{
+      border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:10px;
+      font-weight:600;
+    }
+    .toc{
+      background:var(--soft);
+      border-left:6px solid var(--blue);
+      padding:14px 18px;
+      margin:18px 0 28px;
+      page-break-inside:avoid;
+    }
+    .toc h2{margin:0 0 8px;color:var(--blue);font-size:21px;}
+    .toc ol{columns:2;margin:0;padding-left:22px;font-size:14.5px;}
+    h2{
+      color:var(--blue);
+      font-size:23px;
+      margin:26px 0 12px;
+      padding:8px 12px;
+      border-left:7px solid var(--gold);
+      background:#f6f8fc;
+      break-after:avoid;
+    }
+    h3{
+      color:#1e3a5f;
+      font-size:19px;
+      margin:18px 0 8px;
+      break-after:avoid;
+    }
+    p{margin:8px 0;}
+    .lead{
+      font-size:17px;
+      background:#fff;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:12px;
+    }
+    .mathbox,.example,.note,.rule,.memory{
+      border-radius:12px;
+      padding:12px 15px;
+      margin:12px 0;
+      page-break-inside:avoid;
+    }
+    .mathbox{
+      background:#fff;
+      border:1.5px solid #b8c7dc;
+      text-align:center;
+      font-size:18px;
+    }
+    .example{
+      background:var(--example);
+      border-left:6px solid #d68b00;
+    }
+    .note{
+      background:var(--note);
+      border-left:6px solid var(--green);
+    }
+    .rule{
+      background:#eef4ff;
+      border:1px solid #aac4eb;
+    }
+    .memory{
+      background:#fff7fb;
+      border:1px solid #e8b7ca;
+    }
+    .label{
+      font-family:Arial,sans-serif;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-weight:800;
+      color:#7a4b00;
+      margin-bottom:4px;
+    }
+    table{
+      width:100%;border-collapse:collapse;margin:12px 0;page-break-inside:avoid;background:#fff;
+    }
+    th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;}
+    th{background:#eaf2ff;color:#143d79;font-family:Arial,sans-serif;font-size:14px;}
+    .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+    .mini-card{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;page-break-inside:avoid;}
+    .mini-card h3{margin-top:0;color:#143d79;}
+    ol,ul{padding-left:24px;}
+    li{margin:5px 0;}
+    .step-list li{padding-left:4px;margin-bottom:7px;}
+    .footer-note{
+      border-top:1px solid var(--line);
+      margin-top:22px;padding-top:10px;
+      color:var(--muted);font-size:13px;text-align:center;
+      font-family:Arial,sans-serif;
+    }
+    .page-break{break-before:page;}
+    .watermark{
+      position:absolute;right:16mm;bottom:12mm;color:#dde5f2;font-size:48px;font-weight:800;
+      font-family:Arial,sans-serif;z-index:0;
+    }
+    @page{size:A4;margin:12mm;}
+    @media print{
+      body{background:#fff;font-size:12.7pt;line-height:1.5;}
+      .toolbar{display:none;}
+      .page{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none;background:#fffdf7;}
+      .page::before{display:none;}
+      h1{font-size:26pt;}
+      h2{font-size:17pt;margin-top:16pt;}
+      h3{font-size:14.5pt;}
+      .toc ol{columns:2;}
+      a{color:inherit;text-decoration:none;}
+      .mathbox,.example,.note,.rule,.memory,.mini-card,table{break-inside:avoid;}
+      .page-break{break-before:page;}
+    }
+    @media(max-width:900px){
+      .page{width:100%;margin:0;padding:18px;}
+      .page::before{display:none;}
+      .grid-two{grid-template-columns:1fr;}
+      .toc ol{columns:1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Printable Maths Book Notes:</strong> Real Numbers</div>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <div class="watermark">REAL NUMBERS</div>
+    <div class="content">
+      <section class="cover">
+        <span class="chapter-label">Chapter Notes</span>
+        <h1>Real Numbers</h1>
+        <div class="subtitle">Detailed Introduction with Mathematical Symbols, Signs, Examples and Rules</div>
+        <div class="formula-band">
+          <span class="chip">\(a=bq+r\)</span>
+          <span class="chip">\(0\le r&lt;b\)</span>
+          <span class="chip">\(\frac{p}{q},\ q\ne0\)</span>
+          <span class="chip">\(\sqrt2,\sqrt3,\pi\)</span>
+          <span class="chip">\(\text{HCF}\times\text{LCM}=a\times b\)</span>
+        </div>
+      </section>
+
+      <section class="toc">
+        <h2>Contents</h2>
+        <ol>
+          <li>Introduction</li><li>Four Fundamental Operations</li><li>Different Types of Numbers</li><li>Divisibility of Integers</li><li>Factors and Multiples</li><li>Euclid’s Division Lemma</li><li>Meaning of Remainder</li><li>Euclid’s Division Algorithm</li><li>Prime Numbers</li><li>Composite Numbers</li><li>Fundamental Theorem of Arithmetic</li><li>Unique Factorisation</li><li>HCF using Prime Factorisation</li><li>LCM using Prime Factorisation</li><li>HCF and LCM Relationship</li><li>Rational Numbers and Decimal Expansion</li><li>Terminating Decimals</li><li>Non-Terminating Repeating Decimals</li><li>Irrational Decimal Expansion</li><li>Importance of the Chapter</li><li>Real-Life Examples</li><li>Chapter Flow</li><li>Memory Points</li><li>Final Summary</li>
+        </ol>
+      </section>
+
+      <h2>REAL NUMBERS – Detailed Introduction</h2>
+      <p class="lead">In mathematics, numbers are the basic building blocks. From small classes, we have been using numbers for counting, measuring, comparing, calculating, buying, selling, sharing, and solving problems.</p>
+      <p>For example, when we count students in a class, measure height, weight, distance, temperature or money, and divide chocolates among friends, we use numbers. Numbers are therefore used everywhere in daily life.</p>
+      <p>In this chapter, we study <strong>real numbers</strong> in a deeper way. We learn how numbers are divided, how they are factorised, how to find <strong>HCF</strong> and <strong>LCM</strong>, and how rational numbers behave in decimal form.</p>
+
+      <h2>1. Four Fundamental Operations</h2>
+      <p>From childhood, we have learned four main operations:</p>
+      <div class="mathbox">\[\text{Addition, Subtraction, Multiplication, Division}\]</div>
+      <p>These are called the <strong>four fundamental operations of arithmetic</strong>.</p>
+      <div class="grid-two">
+        <div class="mini-card"><h3>Addition \((+)\)</h3><p>Addition means putting things together.</p><div class="mathbox">\[5+3=8\]</div><p>If you have 5 pencils and your friend gives you 3 more pencils, you will have 8 pencils.</p></div>
+        <div class="mini-card"><h3>Subtraction \((- )\)</h3><p>Subtraction means taking away.</p><div class="mathbox">\[10-4=6\]</div><p>If you have 10 chocolates and you eat 4, then 6 chocolates are left.</p></div>
+        <div class="mini-card"><h3>Multiplication \((\times)\)</h3><p>Multiplication means repeated addition.</p><div class="mathbox">\[4\times3=12\]</div><div class="mathbox">\[4+4+4=12\]</div></div>
+        <div class="mini-card"><h3>Division \((\div)\)</h3><p>Division means sharing equally or grouping.</p><div class="mathbox">\[12\div3=4\]</div><p>If 12 chocolates are shared equally among 3 children, each child gets 4 chocolates.</p></div>
+      </div>
+      <p>These four operations are used on different types of numbers.</p>
+
+      <h2>2. Different Types of Numbers</h2>
+      <p>Before understanding real numbers, we should know the different types of numbers.</p>
+      <table>
+        <tr><th>Number Type</th><th>Meaning</th><th>Examples</th></tr>
+        <tr><td><strong>Natural Numbers</strong></td><td>Counting numbers; they do not include 0 or negative numbers.</td><td>\(1,2,3,4,5,6,\ldots\)</td></tr>
+        <tr><td><strong>Whole Numbers</strong></td><td>Natural numbers together with zero.</td><td>\(0,1,2,3,4,5,\ldots\)</td></tr>
+        <tr><td><strong>Integers</strong></td><td>Positive numbers, negative numbers and zero.</td><td>\(\ldots,-3,-2,-1,0,1,2,3,\ldots\)</td></tr>
+        <tr><td><strong>Rational Numbers</strong></td><td>Numbers that can be written in the form \(\frac pq\), where \(p,q\in\mathbb Z\) and \(q\ne0\).</td><td>\(\frac12,\frac34,\frac{-5}{6},\frac71\)</td></tr>
+        <tr><td><strong>Irrational Numbers</strong></td><td>Numbers that cannot be written in the form \(\frac pq\). Their decimal expansion is non-terminating and non-repeating.</td><td>\(\sqrt2,\sqrt3,\sqrt5,\pi\)</td></tr>
+        <tr><td><strong>Real Numbers</strong></td><td>All rational and irrational numbers together.</td><td>\(2,-5,0,\frac34,\sqrt2,\pi,0.25,1.333\ldots\)</td></tr>
+      </table>
+
+      <h3>Natural Numbers</h3>
+      <div class="mathbox">\[1,2,3,4,5,6,\ldots\]</div>
+      <p>They are used for counting objects, such as 5 books, 10 students and 20 mangoes.</p>
+
+      <h3>Whole Numbers</h3>
+      <div class="mathbox">\[0,1,2,3,4,5,\ldots\]</div>
+      <div class="mathbox">\[\text{Whole Numbers}=0+\text{Natural Numbers}\]</div>
+      <p>If there are no apples in a basket, we say there are 0 apples. That is why 0 is included in whole numbers.</p>
+
+      <h3>Integers</h3>
+      <div class="mathbox">\[\ldots,-3,-2,-1,0,1,2,3,\ldots\]</div>
+      <p>Integers are useful in real life. Temperature below zero can be written as \(-5^\circ C\). If you owe ₹100, it can be represented as \(-100\).</p>
+
+      <h3>Rational Numbers</h3>
+      <div class="mathbox">\[\frac{p}{q},\quad p,q\in\mathbb Z,\quad q\ne0\]</div>
+      <p>Examples are \(\frac12,\frac34,\frac{-5}{6},\frac71\). The denominator cannot be zero because division by zero is not defined.</p>
+      <div class="mathbox">\[5=\frac51,\qquad -3=\frac{-3}{1}\]</div>
+      <p>So, every integer is a rational number.</p>
+
+      <h3>Irrational Numbers</h3>
+      <div class="mathbox">\[\sqrt2,\sqrt3,\sqrt5,\pi\]</div>
+      <p>Irrational numbers cannot be written in the form \(\frac pq\). Their decimal expansion does not end and does not repeat.</p>
+      <div class="mathbox">\[\sqrt2=1.414213562\ldots\]</div>
+
+      <h3>Real Numbers</h3>
+      <div class="mathbox">\[\text{Real Numbers}=\text{Rational Numbers}+\text{Irrational Numbers}\]</div>
+      <p>Almost all numbers used in school mathematics are real numbers.</p>
+
+      <h2>3. Divisibility of Integers</h2>
+      <p>The chapter begins with the concept of <strong>divisibility</strong>. Divisibility means checking whether one number can divide another number exactly. If the remainder is 0, then the number is divisible.</p>
+      <div class="example"><div class="label">Example</div><div class="mathbox">\[20\div5=4\]</div><p>Here, the remainder is 0. So, 20 is divisible by 5.</p></div>
+      <div class="example"><div class="label">Another Example</div><div class="mathbox">\[21\div5=4\ \text{remainder}\ 1\]</div><p>Here, the remainder is not 0. So, 21 is not divisible by 5.</p></div>
+      <div class="note"><strong>Why divisibility is important:</strong> It helps us find HCF, LCM, factors, multiples and prime factorisation.</div>
+
+      <h2>4. Factors and Multiples</h2>
+      <h3>Factor</h3>
+      <p>A factor of a number divides the number exactly.</p>
+      <div class="example"><div class="label">Factors of 12</div><div class="mathbox">\[1,2,3,4,6,12\]</div><p>All these numbers divide 12 exactly.</p><div class="mathbox">\[12\div1=12,\quad12\div2=6,\quad12\div3=4\]</div><div class="mathbox">\[12\div4=3,\quad12\div6=2,\quad12\div12=1\]</div></div>
+      <h3>Multiple</h3>
+      <p>A multiple is obtained by multiplying a number by natural numbers.</p>
+      <div class="grid-two">
+        <div class="mini-card"><strong>Multiples of 5</strong><div class="mathbox">\[5,10,15,20,25,30,\ldots\]</div></div>
+        <div class="mini-card"><strong>Multiples of 3</strong><div class="mathbox">\[3,6,9,12,15,18,\ldots\]</div></div>
+      </div>
+
+      <h2>5. Euclid’s Division Lemma</h2>
+      <p>Euclid’s Division Lemma is one of the most important concepts in this chapter. It is based on ordinary division.</p>
+      <div class="rule"><div class="label">Rule</div><p>For any two positive integers \(a\) and \(b\), there exist unique integers \(q\) and \(r\) such that:</p><div class="mathbox">\[a=bq+r,\qquad 0\le r&lt;b\]</div></div>
+      <table>
+        <tr><th>Symbol</th><th>Meaning</th></tr>
+        <tr><td>\(a\)</td><td>Dividend</td></tr>
+        <tr><td>\(b\)</td><td>Divisor</td></tr>
+        <tr><td>\(q\)</td><td>Quotient</td></tr>
+        <tr><td>\(r\)</td><td>Remainder</td></tr>
+      </table>
+      <div class="example"><div class="label">Example 1: Divide 23 by 5</div><div class="mathbox">\[23=5\times4+3\]</div><p>Here, \(a=23\), \(b=5\), \(q=4\), \(r=3\). Also, \(0\le3&lt;5\). So, it satisfies Euclid’s Division Lemma.</p></div>
+      <div class="example"><div class="label">Example 2: Divide 40 by 8</div><div class="mathbox">\[40=8\times5+0\]</div><p>Here, \(a=40\), \(b=8\), \(q=5\), \(r=0\). Since the remainder is 0, 40 is exactly divisible by 8.</p></div>
+
+      <h2>6. Meaning of Remainder</h2>
+      <p>The remainder is the amount left after division.</p>
+      <div class="example"><div class="label">Sharing Example</div><p>If 17 chocolates are shared equally among 5 children, each child gets 3 chocolates.</p><div class="mathbox">\[5\times3=15\]</div><div class="mathbox">\[17-15=2\]</div><div class="mathbox">\[17=5\times3+2\]</div><p>Here, 2 is the remainder.</p></div>
+      <div class="note">The remainder must always be smaller than the divisor. When dividing by 5, the possible remainders are \(0,1,2,3,4\). The remainder cannot be 5 or more because then one more group of 5 can be formed.</div>
+
+      <h2>7. Euclid’s Division Algorithm</h2>
+      <p>Euclid’s Division Algorithm is used to find the <strong>HCF</strong> of two positive integers.</p>
+      <h3>What is HCF?</h3>
+      <p>HCF means <strong>Highest Common Factor</strong>. It is the largest number that divides two or more numbers exactly.</p>
+      <div class="example"><div class="label">Find HCF of 12 and 18</div><div class="mathbox">\[\text{Factors of }12=1,2,3,4,6,12\]</div><div class="mathbox">\[\text{Factors of }18=1,2,3,6,9,18\]</div><div class="mathbox">\[\text{Common factors}=1,2,3,6\]</div><div class="mathbox">\[\text{HCF of }12\text{ and }18=6\]</div></div>
+      <p>For large numbers, listing factors takes time. So, we use Euclid’s Division Algorithm.</p>
+
+      <h2>8. Steps of Euclid’s Division Algorithm</h2>
+      <ol class="step-list">
+        <li>Take the larger number as dividend and smaller number as divisor.</li>
+        <li>Apply Euclid’s Division Lemma.</li>
+        <li>If the remainder is 0, the divisor is the HCF.</li>
+        <li>If the remainder is not 0, take the previous divisor as the new dividend and the remainder as the new divisor.</li>
+        <li>Continue until the remainder becomes 0.</li>
+        <li>The last non-zero divisor is the HCF.</li>
+      </ol>
+      <div class="example"><div class="label">Example: Find HCF of 135 and 225</div><p>Larger number = 225; Smaller number = 135.</p><div class="mathbox">\[225=135\times1+90\]</div><div class="mathbox">\[135=90\times1+45\]</div><div class="mathbox">\[90=45\times2+0\]</div><p>When the remainder becomes 0, the divisor at that step is the HCF.</p><div class="mathbox">\[\text{HCF}=45\]</div><div class="mathbox">\[\text{HCF of }135\text{ and }225=45\]</div></div>
+
+      <h2>9. Prime Numbers</h2>
+      <p>A prime number is a number greater than 1 which has only two factors:</p>
+      <div class="mathbox">\[1\ \text{and itself}\]</div>
+      <div class="mathbox">\[2,3,5,7,11,13,17,19\]</div>
+      <div class="note"><strong>Important point:</strong> 2 is the only even prime number. All other even numbers are divisible by 2, so they are not prime.</div>
+      <div class="mathbox">\[4=2\times2,\qquad6=2\times3,\qquad8=2\times4\]</div>
+
+      <h2>10. Composite Numbers</h2>
+      <p>A composite number is a number greater than 1 which has more than two factors.</p>
+      <div class="mathbox">\[4,6,8,9,10,12,15\]</div>
+      <div class="example"><div class="label">Example</div><p>Factors of 12 are:</p><div class="mathbox">\[1,2,3,4,6,12\]</div><p>Since 12 has more than two factors, it is a composite number.</p></div>
+      <div class="note"><strong>Important point:</strong> 1 is neither prime nor composite.</div>
+
+      <h2>11. Fundamental Theorem of Arithmetic</h2>
+      <div class="rule"><p>Every positive integer greater than 1 is either a prime number or can be written as a product of prime numbers in a unique way.</p></div>
+      <p>This means every composite number can be broken into prime numbers.</p>
+      <div class="grid-two">
+        <div class="mini-card"><h3>Example</h3><div class="mathbox">\[12=2\times2\times3\]</div><p>Here, 2 and 3 are prime numbers.</p></div>
+        <div class="mini-card"><h3>Another Example</h3><div class="mathbox">\[36=2\times2\times3\times3\]</div><div class="mathbox">\[36=2^2\times3^2\]</div></div>
+        <div class="mini-card"><h3>Another Example</h3><div class="mathbox">\[100=2\times2\times5\times5\]</div><div class="mathbox">\[100=2^2\times5^2\]</div></div>
+        <div class="mini-card"><h3>Process</h3><p>This process is called <strong>prime factorisation</strong>.</p></div>
+      </div>
+
+      <h2>12. Meaning of Unique Factorisation</h2>
+      <p>The theorem says prime factorisation is unique. That means a number will always have the same prime factors, except for their order.</p>
+      <div class="mathbox">\[30=2\times3\times5\]</div>
+      <div class="mathbox">\[30=5\times3\times2\]</div>
+      <div class="mathbox">\[30=3\times2\times5\]</div>
+      <p>The order is different, but the prime factors are the same. So, the prime factorisation of 30 is unique.</p>
+
+      <h2>13. Finding HCF Using Prime Factorisation</h2>
+      <div class="example"><div class="label">Example: Find HCF of 24 and 36</div><div class="mathbox">\[24=2\times2\times2\times3\]</div><div class="mathbox">\[36=2\times2\times3\times3\]</div><p>Common prime factors are:</p><div class="mathbox">\[2\times2\times3\]</div><div class="mathbox">\[\text{HCF}=12\]</div><div class="mathbox">\[\text{HCF of }24\text{ and }36=12\]</div></div>
+
+      <h2>14. Finding LCM Using Prime Factorisation</h2>
+      <p>LCM means <strong>Least Common Multiple</strong>. It is the smallest number that is divisible by two or more given numbers.</p>
+      <div class="example"><div class="label">Example: Find LCM of 24 and 36</div><div class="mathbox">\[24=2^3\times3\]</div><div class="mathbox">\[36=2^2\times3^2\]</div><p>For LCM, take the highest powers of all prime factors.</p><div class="mathbox">\[\text{Highest power of }2=2^3\]</div><div class="mathbox">\[\text{Highest power of }3=3^2\]</div><div class="mathbox">\[\text{LCM}=2^3\times3^2\]</div><div class="mathbox">\[=8\times9=72\]</div><div class="mathbox">\[\text{LCM of }24\text{ and }36=72\]</div></div>
+
+      <h2>15. Relationship Between HCF and LCM</h2>
+      <div class="rule"><p>For two positive integers \(a\) and \(b\):</p><div class="mathbox">\[\text{HCF}\times\text{LCM}=a\times b\]</div></div>
+      <div class="example"><div class="label">Example: 24 and 36</div><div class="mathbox">\[\text{HCF}=12,\qquad\text{LCM}=72\]</div><div class="mathbox">\[12\times72=864\]</div><div class="mathbox">\[24\times36=864\]</div><div class="mathbox">\[\text{HCF}\times\text{LCM}=\text{Product of the two numbers}\]</div></div>
+
+      <h2>16. Rational Numbers and Decimal Expansion</h2>
+      <p>The chapter also studies decimal expansion of rational numbers. A rational number is a number that can be written as:</p>
+      <div class="mathbox">\[\frac pq,\qquad p,q\in\mathbb Z,\qquad q\ne0\]</div>
+      <div class="mathbox">\[\frac12,\frac34,\frac78,\frac56\]</div>
+      <p>When we divide the numerator by the denominator, we get the decimal expansion.</p>
+
+      <h2>17. Terminating Decimal Expansion</h2>
+      <p>A terminating decimal is a decimal that ends after a finite number of digits.</p>
+      <div class="mathbox">\[\frac12=0.5,\qquad\frac14=0.25,\qquad\frac38=0.375\]</div>
+      <p>These decimals stop after some digits. So, they are called terminating decimals.</p>
+      <div class="rule"><strong>Rule:</strong> If the denominator of a rational number in lowest form has only the prime factors 2 or 5, then the decimal expansion is terminating.</div>
+      <div class="example"><div class="label">Example</div><div class="mathbox">\[\frac7{20}\]</div><div class="mathbox">\[20=2^2\times5\]</div><p>Since the denominator has only 2 and 5, the decimal is terminating.</p><div class="mathbox">\[\frac7{20}=0.35\]</div></div>
+
+      <h2>18. Non-Terminating Repeating Decimal Expansion</h2>
+      <p>A non-terminating repeating decimal does not end, but some digits repeat again and again.</p>
+      <div class="mathbox">\[\frac13=0.3333\ldots\]</div>
+      <div class="mathbox">\[\frac23=0.6666\ldots\]</div>
+      <div class="mathbox">\[\frac17=0.142857142857\ldots\]</div>
+      <p>Here, the decimal continues forever, but a pattern repeats.</p>
+      <div class="rule"><strong>Rule:</strong> If the denominator of a rational number in lowest form has prime factors other than 2 and 5, then the decimal expansion is non-terminating repeating.</div>
+      <div class="example"><div class="label">Example</div><div class="mathbox">\[\frac16\]</div><div class="mathbox">\[6=2\times3\]</div><p>Here, the denominator has 3 also. So, decimal expansion is non-terminating repeating.</p><div class="mathbox">\[\frac16=0.1666\ldots\]</div></div>
+
+      <h2>19. Irrational Numbers and Decimal Expansion</h2>
+      <p>Irrational numbers have decimal expansions that are:</p>
+      <div class="mathbox">\[\text{non-terminating and non-repeating}\]</div>
+      <div class="mathbox">\[\sqrt2=1.414213562\ldots\]</div>
+      <div class="mathbox">\[\pi=3.14159265\ldots\]</div>
+      <table>
+        <tr><th>Type of number</th><th>Decimal expansion</th></tr>
+        <tr><td>Rational number</td><td>Terminating or non-terminating repeating</td></tr>
+        <tr><td>Irrational number</td><td>Non-terminating non-repeating</td></tr>
+      </table>
+
+      <h2>20. Why This Chapter Is Important</h2>
+      <p>This chapter is very important because it gives the foundation for many topics in mathematics.</p>
+      <p>It helps in finding HCF and LCM, simplifying fractions, solving word problems, understanding prime numbers, understanding decimal numbers, proving irrational numbers and learning number theory.</p>
+      <p>In higher classes, these ideas are used in algebra, coordinate geometry, polynomials, probability, trigonometry and even computer science.</p>
+
+      <h2>21. Simple Real-Life Examples</h2>
+      <div class="example"><div class="label">Example 1: Sharing</div><p>If 24 sweets are shared equally among 6 children:</p><div class="mathbox">\[24\div6=4\]</div><p>Each child gets 4 sweets. This is divisibility.</p></div>
+      <div class="example"><div class="label">Example 2: Arranging Rows</div><p>If 36 students are arranged in equal rows, we can use factors of 36.</p><div class="mathbox">\[1\times36,\quad2\times18,\quad3\times12,\quad4\times9,\quad6\times6\]</div><p>This uses factors.</p></div>
+      <div class="example"><div class="label">Example 3: Repeating Events</div><p>If one bell rings every 6 minutes and another bell rings every 8 minutes, after how many minutes will they ring together?</p><div class="mathbox">\[6=2\times3,\qquad8=2^3\]</div><div class="mathbox">\[\text{LCM}=2^3\times3=24\]</div><p>So, both bells will ring together after 24 minutes.</p></div>
+      <div class="example"><div class="label">Example 4: Grouping</div><p>If there are 48 apples and 60 oranges, and we want to make identical packets with the same number of apples and oranges, we find HCF.</p><div class="mathbox">\[48=2^4\times3\]</div><div class="mathbox">\[60=2^2\times3\times5\]</div><div class="mathbox">\[\text{HCF}=2^2\times3=12\]</div><p>So, 12 identical packets can be made.</p></div>
+
+      <h2>22. Chapter Flow</h2>
+      <ol>
+        <li>First, it explains <strong>divisibility of integers</strong>.</li>
+        <li>Then, it introduces <strong>Euclid’s Division Lemma</strong>.</li>
+        <li>After that, it explains <strong>Euclid’s Division Algorithm</strong> for finding HCF.</li>
+        <li>Then, it explains the <strong>Fundamental Theorem of Arithmetic</strong>.</li>
+        <li>Next, it teaches how to use prime factorisation to find <strong>HCF and LCM</strong>.</li>
+        <li>Finally, it explains the <strong>decimal expansion of rational numbers</strong>.</li>
+      </ol>
+
+      <h2>23. Easy Memory Points</h2>
+      <div class="memory">
+        <p><strong>Euclid’s Division Lemma:</strong></p>
+        <div class="mathbox">\[a=bq+r,\qquad0\le r&lt;b\]</div>
+        <table>
+          <tr><th>Term</th><th>Memory Meaning</th></tr>
+          <tr><td>HCF</td><td>Greatest common factor.</td></tr>
+          <tr><td>LCM</td><td>Smallest common multiple.</td></tr>
+          <tr><td>Prime number</td><td>Only two factors: 1 and itself.</td></tr>
+          <tr><td>Composite number</td><td>More than two factors.</td></tr>
+          <tr><td>Rational number</td><td>Can be written as \(\frac pq\).</td></tr>
+          <tr><td>Irrational number</td><td>Cannot be written as \(\frac pq\).</td></tr>
+          <tr><td>Real numbers</td><td>Rational numbers + irrational numbers.</td></tr>
+          <tr><td>Terminating decimal</td><td>Decimal ends.</td></tr>
+          <tr><td>Non-terminating repeating decimal</td><td>Decimal does not end but repeats.</td></tr>
+          <tr><td>Non-terminating non-repeating decimal</td><td>Decimal does not end and does not repeat.</td></tr>
+        </table>
+      </div>
+
+      <h2>24. Very Simple Final Summary</h2>
+      <p>The chapter <strong>Real Numbers</strong> teaches us the deep structure of numbers. It begins with division and divisibility. Then it explains Euclid’s Division Lemma and Euclid’s Division Algorithm, which help us find HCF. After that, it explains the Fundamental Theorem of Arithmetic, which says that every number greater than 1 is either prime or can be written as a product of prime numbers.</p>
+      <p>This chapter also teaches how HCF and LCM are found using prime factorisation. Finally, it explains the decimal form of rational numbers and shows why some decimals end while some decimals repeat.</p>
+      <p>In simple words, this chapter helps us understand how numbers are built, how they divide, how they repeat in decimal form, and how they are connected to prime numbers.</p>
+      <div class="footer-note">Prepared as an A4 printable maths-book style study note. Use the Print button to save as PDF.</div>
+    </div>
+  </main>
+  <!-- =========================================================
+     QUESTIONS.HTML LINK SECTION - ALL IN ONE CODE
+     Place this before </body> in index.html
+========================================================= -->
+
+<style>
+  .questions-link-section {
+    padding: 60px 20px;
+    margin-top: 50px;
+    background:
+      radial-gradient(circle at top left, rgba(37, 99, 235, 0.15), transparent 35%),
+      linear-gradient(135deg, #eef4ff, #f8fbff);
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .questions-card {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 38px 28px;
+    border-radius: 22px;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14);
+    border: 1px solid #dbe7ff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .questions-card::before {
+    content: "∑ √ π ÷ ×";
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    font-size: 42px;
+    font-weight: 700;
+    color: rgba(29, 78, 216, 0.08);
+    letter-spacing: 8px;
+  }
+
+  .questions-badge {
+    display: inline-block;
+    padding: 7px 16px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    background: #e0ecff;
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .questions-card h2 {
+    font-size: 32px;
+    color: #1d3557;
+    margin: 0 0 12px;
+  }
+
+  .questions-card p {
+    font-size: 17px;
+    color: #444;
+    line-height: 1.7;
+    margin: 0 auto 24px;
+    max-width: 620px;
+  }
+
+  .questions-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .questions-features span {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .questions-btn {
+    display: inline-block;
+    padding: 15px 32px;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+    transition: 0.3s ease;
+  }
+
+  .questions-btn:hover {
+    background: linear-gradient(135deg, #0f2f8f, #1d4ed8);
+    transform: translateY(-3px);
+  }
+
+  .questions-note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  @media print {
+    .questions-link-section {
+      background: #ffffff;
+      padding: 30px 10px;
+    }
+
+    .questions-card {
+      box-shadow: none;
+      border: 1px solid #999;
+    }
+
+    .questions-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      box-shadow: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .questions-card {
+      padding: 30px 18px;
+    }
+
+    .questions-card h2 {
+      font-size: 26px;
+    }
+
+    .questions-card p {
+      font-size: 15px;
+    }
+
+    .questions-btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style>
+
+<section class="questions-link-section">
+  <div class="questions-card">
+    <div class="questions-badge">Real Numbers Practice</div>
+
+    <h2>Practice Questions & Flash Cards</h2>
+
+    <p>
+      Revise the chapter <strong>Real Numbers</strong> using interactive MCQs,
+      match the following, and fill in the blanks. This page helps you practise
+      concepts like HCF, LCM, Euclid’s Division Lemma, prime factorisation,
+      rational numbers, irrational numbers, and decimal expansion.
+    </p>
+
+    <div class="questions-features">
+      <span>50 MCQs</span>
+      <span>50 Match the Following</span>
+      <span>50 Fill in the Blanks</span>
+      <span>Answer Reveal</span>
+    </div>
+
+    <a href="questions.html" class="questions-btn">
+      Open Questions Page
+    </a>
+
+    <div class="questions-note">
+      Make sure <strong>questions.html</strong> is saved in the same folder as <strong>index.html</strong>.
+    </div>
+  </div>
+</section>
+</body>
+</html>
